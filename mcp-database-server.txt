@@ -1,0 +1,47 @@
+Ich habe mit Claude Desktop einen MCP Server mit einer Test Datenbank verbunden.
+
+Dies war recht einfach, ich musste nur einen MCP Server herunterladen. Dieser wurde in das Verzeichnis
+mcp-database-server entpackt.
+
+Dann musste nur noch die Konfiguration in claude_desktop_config.json angepasst werden:
+
+{
+    "mcpServers": {
+        "sqlite": {
+            "command": "C:\\Program Files\\nodejs\\node.exe",
+            "args": [
+                "C:\\Users\\vboxuser\\mcp-database-server\\dist\\src\\index.js",
+                "C:\\Users\\vboxuser\\Downloads\\chinook\\chinook.db"
+            ]
+        }
+    }
+}
+
+Das war alles. Nach einigen anfänglichen Schwierigkeiten ging es dann
+doch recht problemlos. Man konnte der Datenbank mit Hilfe des Chatbots
+fragen stellen.
+
+-----------------------------------------------------------------------------------------------------------------
+
+I connected an MCP server with a test database to Claude Desktop.
+
+This was quite simple; I just had to download an MCP server and extract it into the directory
+mcp-database-server.
+
+Then I only needed to adjust the configuration in claude_desktop_config.json:
+
+{
+    "mcpServers": {
+        "sqlite": {
+            "command": "C:\\Program Files\\nodejs\\node.exe",
+            "args": [
+                "C:\\Users\\vboxuser\\mcp-database-server\\dist\\src\\index.js",
+                "C:\\Users\\vboxuser\\Downloads\\chinook\\chinook.db"
+            ]
+        }
+    }
+}
+
+
+That was all. After some initial difficulties, it worked quite smoothly. 
+You could then ask the database questions with the help of the chatbot.
