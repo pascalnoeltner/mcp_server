@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOWTO: Connect an MCP Server to Claude Desktop</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #ffffff;
+      color: #222;
+    }
+    h1, h2, h3 {
+      color: #1a3d7c;
+    }
+    pre {
+      background-color: #f4f4f4;
+      color: #000;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      overflow-x: auto;
+    }
+    code {
+      background-color: #f4f4f4;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+    }
+    ul, ol {
+      margin-left: 1.5em;
+    }
+    blockquote {
+      border-left: 4px solid #0074d9;
+      background-color: #f0f8ff;
+      padding: 10px 15px;
+      color: #333;
+      margin: 1em 0;
+    }
+    .note {
+      background-color: #e8f4fd;
+      border-left: 4px solid #2196f3;
+      padding: 10px 15px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>HOWTO: Connect an MCP Server with a Test Database to Claude Desktop</h1>
+
+  <p>This guide explains how to connect an MCP (Model Context Protocol) server to <strong>Claude Desktop</strong> using a test SQLite database.</p>
+
+  <h2>Prerequisites</h2>
+  <ul>
+    <li><strong>Claude Desktop</strong> installed</li>
+    <li><strong>Node.js</strong> installed (required to run the MCP server)</li>
+    <li>A test database file, e.g. <code>chinook.db</code></li>
+  </ul>
+
+  <h2>1. Download and Set Up the MCP Server</h2>
+  <ol>
+    <li>Download an MCP server implementation (for example, from GitHub).</li>
+    <li>Extract the downloaded archive into a directory, e.g.:
+      <pre><code>C:\Users\&lt;username&gt;\mcp-database-server</code></pre>
+    </li>
+  </ol>
+
+  <h2>2. Update the Claude Desktop Configuration</h2>
+  <p>Edit the file <code>claude_desktop_config.json</code> (usually located in your Claude Desktop configuration folder).</p>
+
+  <p>Add the following configuration under <code>"mcpServers"</code>:</p>
+
+  <pre><code>{
+  "mcpServers": {
+    "sqlite": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\vboxuser\\mcp-database-server\\dist\\src\\index.js",
+        "C:\\Users\\vboxuser\\Downloads\\chinook\\chinook.db"
+      ]
+    }
+  }
+}
+  </code></pre>
+
+  <ul>
+    <li><strong>command:</strong> Path to the Node.js executable.</li>
+    <li><strong>args:</strong> Path to the MCP server script and the database file.</li>
+  </ul>
+
+  <h2>3. Start Claude Desktop</h2>
+  <ol>
+    <li>Launch <strong>Claude Desktop</strong>.</li>
+    <li>The app will automatically start the configured MCP server.</li>
+    <li>Once connected, you can interact with the database directly through Claude.</li>
+  </ol>
+
+  <h2>4. Verify the Connection</h2>
+  <p>Try asking Claude something about your database, for example:</p>
+  <blockquote>
+    “List all albums from the Chinook database.”
+  </blockquote>
+  <p>If everything is configured correctly, Claude will query the database through the MCP server.</p>
+
+  <h2>5. Troubleshooting</h2>
+  <ul>
+    <li>Verify that all paths in <code>claude_desktop_config.json</code> are correct and properly escaped.</li>
+    <li>Ensure Node.js is installed and accessible via the specified path.</li>
+    <li>Check the MCP server’s console output for connection issues.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Result:</strong><br>
+    After initial setup and minor adjustments, the connection should work smoothly.<br>
+    Claude can now query your database conversationally through the MCP server.
+  </div>
+</body>
+</html>
