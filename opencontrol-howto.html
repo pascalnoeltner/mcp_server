@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenControl MCP Server — Quick Start (Local Development)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --text: #e6edf3;
+      --muted: #9fb0c3;
+      --accent: #4cc2ff;
+      --code-bg: #0e141b;
+      --border: #223043;
+      --ok: #7ddc6f;
+      --warn: #ffd580;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+    header { margin-bottom: 28px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; }
+    .tagline { color: var(--muted); margin: 0 0 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 16px 0; }
+    h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    h3 { font-size: 1.05rem; margin: 16px 0 8px; color: var(--muted); }
+    ol, ul { padding-left: 1.2rem; margin: 10px 0; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.95em; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .kbd { display: inline-block; background: var(--code-bg); border: 1px solid var(--border); padding: 0 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: .95em; }
+    .note { border-left: 4px solid var(--accent); padding-left: 12px; color: var(--muted); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .grid { display: grid; gap: 14px; }
+    @media (min-width: 720px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>OpenControl MCP Server — Quick Start</h1>
+      <p class="tagline">Run the <code>opencontrol</code> app locally and point it to your database.</p>
+      <p class="note">Repo: <a href="https://github.com/julianfbeck/mcp-pycon-de-2025/tree/main/opencontrol">https://github.com/julianfbeck/mcp-pycon-de-2025/tree/main/opencontrol</a></p>
+    </header>
+
+    <section class="card">
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Git</li>
+        <li>Node.js (LTS recommended) &amp; npm</li>
+        <li>Optional: an SQLite database file (if not using the default <code>schedule.db</code>)</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1) Clone the repository</h2>
+      <pre><code>git clone https://github.com/julianfbeck/mcp-pycon-de-2025.git
+cd mcp-pycon-de-2025/opencontrol</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Configure the database</h2>
+      <p>Open <code>src/tools.ts</code> and locate this line:</p>
+      <pre><code>const dbPath = process.env.DB_PATH || 'schedule.db';</code></pre>
+
+      <div class="grid two">
+        <div>
+          <h3>Option A — Use an environment variable (recommended)</h3>
+          <p>Point <code>DB_PATH</code> to your SQLite file.</p>
+          <pre><code># macOS / Linux (bash/zsh)
+export DB_PATH="/absolute/or/relative/path/to/your.db"</code></pre>
+          <pre><code># Windows PowerShell
+setx DB_PATH "C:\path\to\your.db"
+# (Restart terminal to pick up setx)</code></pre>
+        </div>
+        <div>
+          <h3>Option B — Hardcode the file name</h3>
+          <p>Edit the line to reference your file directly:</p>
+          <pre><code>const dbPath = 'mydatabase.db';</code></pre>
+        </div>
+      </div>
+
+      <p class="note">By default, the app uses a local file named <code>schedule.db</code> in the project folder.</p>
+    </section>
+
+    <section class="card">
+      <h2>3) Update tool descriptions</h2>
+      <p>Still in <code>src/tools.ts</code>, adjust any tool <em>descriptions</em>, prompts, or examples to match your new database name, purpose, and schema.</p>
+    </section>
+
+    <section class="card">
+      <h2>4) Set the Anthropic API key</h2>
+      <div class="grid two">
+        <div>
+          <h3>macOS / Linux</h3>
+          <pre><code>export ANTHROPIC_API_KEY="sk-ant-...yourkey..."</code></pre>
+        </div>
+        <div>
+          <h3>Windows PowerShell</h3>
+          <pre><code>setx ANTHROPIC_API_KEY "sk-ant-...yourkey..."
+# (Restart terminal to pick up setx)</code></pre>
+        </div>
+      </div>
+      <p class="note">Run your dev server in the same shell where the variables are set (or restart the shell after using <code>setx</code>).</p>
+    </section>
+
+    <section class="card">
+      <h2>5) Install dependencies</h2>
+      <pre><code>npm install</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>6) Start the development server</h2>
+      <pre><code>npm run dev</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>7) Open the app</h2>
+      <pre><code>http://localhost:3000</code></pre>
+      <p class="ok">If everything is configured correctly, you should see the OpenControl UI using your database and Anthropic key.</p>
+    </section>
+
+    <section class="card">
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>Database not found</strong>: verify the file exists and <code>DB_PATH</code> points to it.</li>
+        <li><strong>Model/API errors</strong>: confirm <code>ANTHROPIC_API_KEY</code> is set in the environment where you run <span class="kbd">npm run dev</span>.</li>
+        <li><strong>Port already in use</strong>: something is on <code>3000</code>; free it or configure a different port if supported.</li>
+        <li><strong>Missing modules</strong>: re-run <code>npm install</code> (or delete <code>node_modules</code> and reinstall).</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
